@@ -11,12 +11,12 @@ window.COUNTRIES = [
     heroImage:IMG("1509316785289-025f5b846b35"), landscapeImage:IMG("1547234935-80c7145ec969"), lat:-22.5609, lng:17.0658, timezone:"Africa/Windhoek",
     capital:"Windhoek", population:"2.6 million", currencyCode:"NAD", currencyName:"Namibian dollar", currencyRate:18.2, languages:["English","Afrikaans","Oshiwambo"],
     bestTime:{months:[4,5,6,7,8,9,10], label:"April – October", reason:"Cooler months with clear skies, perfect for desert adventures."},
-    passPerks:[{icon:"bi-calendar3",title:"4 Days",sub:"Adventure"},{icon:"bi-paw-fill",title:"Big Five",sub:"Experience"},{icon:"bi-person-badge",title:"Guide",sub:"Included"}],
+    passPerks:[{icon:"bi-calendar3",title:"4 Days",sub:"Adventure"},{icon:"bi-award-fill",title:"Big Five",sub:"Experience"},{icon:"bi-person-badge",title:"Guide",sub:"Included"}],
     attractions:[
       {name:"Sossusvlei Dunes", image:IMG("1509316785289-025f5b846b35",700), durationHrs:4, description:"Climb Big Daddy dune at dawn and watch the Namib Desert turn from violet to gold.", lat:-24.7391, lng:15.3401, icon:"bi-sunrise-fill", x:22, y:30},
       {name:"Deadvlei Clay Pan", image:IMG("1547234935-80c7145ec969",700), durationHrs:3, description:"900-year-old camelthorn trees frozen in a white clay pan beneath towering dunes.", lat:-24.7570, lng:15.3450, icon:"bi-tree-fill", x:42, y:55},
       {name:"Skeleton Coast Drive", image:IMG("1507525428034-b723cf961d3e",700), durationHrs:6, description:"Fog, shipwrecks and endless Atlantic beach on one of Africa's wildest drives.", lat:-21.5000, lng:12.6000, icon:"bi-water", x:18, y:18},
-      {name:"Etosha National Park", image:IMG("1470071459604-3b5ec3a7fe05",700), durationHrs:8, description:"Waterhole game drives in a vast salt pan, famous for elephants and black rhino.", lat:-18.7500, lng:16.0000, icon:"bi-paw-fill", x:62, y:32},
+      {name:"Etosha National Park", image:IMG("1470071459604-3b5ec3a7fe05",700), durationHrs:8, description:"Waterhole game drives in a vast salt pan, famous for elephants and black rhino.", lat:-18.7500, lng:16.0000, icon:"bi-tree-fill", x:62, y:32},
       {name:"Fish River Canyon", image:IMG("1469474968028-56623f02e42e",700), durationHrs:5, description:"Africa's grand canyon — second only to the Grand Canyon, far quieter and wilder.", lat:-27.6000, lng:17.6000, icon:"bi-triangle-fill", x:78, y:62},
       {name:"Swakopmund Town", image:IMG("1501785888041-af3ef285b470",700), durationHrs:3, description:"German-colonial seaside town with desert adventures on its doorstep.", lat:-22.6792, lng:14.5272, icon:"bi-house-fill", x:55, y:75}],
     phrases:[{text:"Kunjani",meaning:"Hello / how are you",pronunciation:"koon-JAH-nee"},{text:"Okuhepa",meaning:"Thank you",pronunciation:"oh-koo-HEH-pah"},{text:"Okwadja",meaning:"Goodbye",pronunciation:"ok-WAH-jah"}],
@@ -91,7 +91,7 @@ window.COUNTRIES = [
     attractions:[
       {name:"Uluwatu Temple, Bali", image:IMG("1537996194471-e657df975ab4",700), durationHrs:3, description:"Clifftop sea temple above crashing surf — stay for the Kecak fire dance at sunset.", lat:-8.8291, lng:115.0849, icon:"bi-water", x:26, y:34},
       {name:"Borobudur Sunrise", image:IMG("1518837695005-2083093ee35b",700), durationHrs:3, description:"The world's largest Buddhist temple emerging from mist at dawn in Java.", lat:-7.6079, lng:110.2038, icon:"bi-sunrise-fill", x:58, y:28},
-      {name:"Komodo National Park", image:IMG("1507525428034-b723cf961d3e",700), durationHrs:6, description:"Sail past pink beaches to meet the last dragons on Rinca Island.", lat:-8.5798, lng:119.4825, icon:"bi-paw-fill", x:76, y:54},
+      {name:"Komodo National Park", image:IMG("1507525428034-b723cf961d3e",700), durationHrs:6, description:"Sail past pink beaches to meet the last dragons on Rinca Island.", lat:-8.5798, lng:119.4825, icon:"bi-bug-fill", x:76, y:54},
       {name:"Tegallalang Rice Terraces", image:IMG("1472214103451-9374bd1c798e",700), durationHrs:2, description:"Emerald amphitheatres of rice terraces north of Ubud, Bali.", lat:-8.4314, lng:115.2780, icon:"bi-layers-fill", x:20, y:62},
       {name:"Mount Bromo", image:IMG("1469474968028-56623f02e42e",700), durationHrs:5, description:"Sea of sand and a smoking crater viewed from Penanjakan at sunrise.", lat:-7.9425, lng:112.9530, icon:"bi-triangle-fill", x:62, y:72}],
     phrases:[{text:"Halo",meaning:"Hello",pronunciation:"HAH-loh"},{text:"Terima kasih",meaning:"Thank you",pronunciation:"teh-REE-mah KAH-see"},{text:"Sampai jumpa",meaning:"See you later",pronunciation:"sam-PAHY JOOM-pah"}],

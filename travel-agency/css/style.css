@@ -89,6 +89,8 @@ body{background:var(--cream);color:var(--ink);font-family:var(--bs-body-font-fam
 .pass-flip{perspective:900px}
 .pass-flip-inner{position:relative;transition:transform .7s ease;transform-style:preserve-3d}
 .pass-flip-inner.flipped{transform:rotateY(180deg)}
+#passInner{position:relative;transition:transform .7s ease;transform-style:preserve-3d}
+#passInner.flipped{transform:rotateY(180deg)}
 .pass-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .pass-back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--charcoal);color:#fff;border-radius:26px;padding:1.3rem;display:flex;flex-direction:column;justify-content:center}
 
@@ -143,3 +145,6 @@ body{background:var(--cream);color:var(--ink);font-family:var(--bs-body-font-fam
 .social-btn{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--clay);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .social-btn:hover,.social-btn:focus{background:var(--terra);color:#fff}
 .avatar-chip{width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,var(--burnt),var(--clay));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem}
+/* Carousel controls on light clay surfaces need dark glyphs */
+.carousel-control-prev-icon,.carousel-control-next-icon{filter:invert(1)}
+.carousel-indicators [data-bs-target]{background-color:var(--clay)}
