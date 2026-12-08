@@ -73,7 +73,7 @@ phrase flip cards, related tours. My Trips: itinerary / saved / bookings / profi
 
 ## Image credits (restaurant dish photos)
 
-Every dish photo in `restaurant/images/dishes/` is from [Wikimedia Commons](https://commons.wikimedia.org), downloaded at ~800px wide. Licences require attribution — author and licence for each file (via its Commons file page) are listed below. Files are resized/thumbnail crops of the Commons originals.
+Every dish photo in `restaurant/images/dishes/` — plus the root chooser's jollof photo in `images/` — is from [Wikimedia Commons](https://commons.wikimedia.org), downloaded at ~800px wide. Licences require attribution — author and licence for each file (via its Commons file page) are listed below. Files are resized/thumbnail crops of the Commons originals.
 
 | Local file | Dish | Wikimedia Commons source | Author | Licence |
 |---|---|---|---|---|
@@ -102,6 +102,7 @@ Every dish photo in `restaurant/images/dishes/` is from [Wikimedia Commons](http
 | `restaurant/images/dishes/palm-wine.jpg` | Palm Wine (0%) | [File:Palm wine in a local jar.jpg](https://commons.wikimedia.org/wiki/File:Palm_wine_in_a_local_jar.jpg) | Iwai-Dialax | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | `restaurant/images/dishes/chin-chin.jpg` | Chin Chin | [File:Bowl of fried Chin-Chin.jpg](https://commons.wikimedia.org/wiki/File:Bowl_of_fried_Chin-Chin.jpg) | Ceentia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `restaurant/images/dishes/coconut-candy.jpg` | Coconut Candy | [File:Coconut Candy (52311610055).jpg](https://commons.wikimedia.org/wiki/File:Coconut_Candy_(52311610055).jpg) | Choo Yut Shing from Singapore, Singapore | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| `images/jollof-spread.jpg` | Root chooser — Zi’s Kitchen card | [File:Jollof (Jollof- Rice).jpg](https://commons.wikimedia.org/wiki/File:Jollof_(Jollof-_Rice).jpg) | DromoTetteh | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 
 ## Screenshots
 
