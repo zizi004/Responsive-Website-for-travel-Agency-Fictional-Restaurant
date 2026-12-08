@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countries Directory — Pawtrail Voyages</title>
+<meta name="description" content="Browse all 12 Pawtrail countries by continent. Search by name, capital or tagline, save favourites, open a window into each country.">
+<meta property="og:title" content="Countries Directory — Pawtrail Voyages">
+<meta property="og:description" content="12 countries across 6 continents. Search, filter, save and step inside.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C0582E'/%3E%3Cellipse cx='32' cy='41' rx='13' ry='10' fill='%23FBF8F4'/%3E%3Ccircle cx='17' cy='27' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='27' cy='20' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='38' cy='20' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='48' cy='27' r='5.5' fill='%23FBF8F4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="site-nav sticky-top" id="siteNav">
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" aria-label="Pawtrail Voyages — home">
+        <span class="logo-mark" aria-hidden="true"><i class="bi bi-flower1"></i></span>
+        <span class="brand-name">Pawtrail<br><span class="small fw-bold" style="color:var(--terra);letter-spacing:.14em">VOYAGES</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <ul class="navbar-nav d-none d-lg-flex flex-row align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tours">Tours</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-terra d-none d-md-inline-flex" data-open-directory><i class="bi bi-globe2" aria-hidden="true"></i> Countries</button>
+        <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-label="Open main menu" aria-controls="mainMenu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="py-5">
+  <section class="container" aria-label="Countries directory">
+    <p class="eyebrow">Destination directory</p>
+    <h1 class="display-6 fw-bold mb-2">Where to next, <span data-greeting>Hello, Explorer 👋</span></h1>
+    <p class="text-muted mb-4" style="max-width:620px">Search by name, capital or tagline. Tap a tile to open that country's window — 3D diorama, live weather and all.</p>
+    <div data-directory>
+      <div class="form-floating mb-3" style="max-width:560px"><input class="form-control" data-dir-search placeholder="Search countries" aria-label="Search countries by name, capital or tagline"><label>Search by name, capital or tagline…</label></div>
+      <ul class="nav nav-pills flex-wrap gap-2 mb-4" data-dir-pills aria-label="Filter countries by continent"></ul>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" data-dir-grid aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="py-4 text-white" style="background:var(--charcoal)" aria-label="Footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <p class="mb-0 fw-bold">Pawtrail Voyages</p>
+    <p class="small mb-0" style="color:#a99a8d">© <span id="year">2026</span> Pawtrail Voyages · <a class="text-white" href="index.html">Home</a> · <a class="text-white" href="my-trips.html">My Trips</a></p>
+  </div>
+</footer>
+
+<nav class="bottom-bar d-flex d-lg-none align-items-center" aria-label="Mobile navigation">
+  <a href="index.html" data-tab="index.html"><i class="bi bi-compass fs-5" aria-hidden="true"></i>Explore</a>
+  <a href="my-trips.html#itinerary" data-tab="my-trips.html"><i class="bi bi-calendar3 fs-5" aria-hidden="true"></i>Itinerary</a>
+  <button type="button" class="bottom-centre" data-open-directory aria-label="Open countries directory"><i class="bi bi-globe2" aria-hidden="true"></i></button>
+  <a href="my-trips.html#bookings" data-tab="my-trips.html"><i class="bi bi-ticket-perforated fs-5" aria-hidden="true"></i>Bookings</a>
+  <a href="my-trips.html#profile" data-tab="my-trips.html"><i class="bi bi-person fs-5" aria-hidden="true"></i>Profile</a>
+</nav>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel" style="max-width:340px;background:var(--cream)">
+  <div class="offcanvas-header"><span class="logo-mark" aria-hidden="true"><i class="bi bi-flower1"></i></span><h2 class="offcanvas-title fw-bold" id="mainMenuLabel" data-greeting>Hello, Explorer 👋</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body d-flex flex-column gap-2">
+    <a class="menu-row" href="index.html"><span class="tile"><i class="bi bi-house-door-fill" aria-hidden="true"></i></span>Explore destinations</a>
+    <button type="button" class="menu-row" data-open-directory><span class="tile"><i class="bi bi-globe2" aria-hidden="true"></i></span>Countries<span class="count-pill">12</span></button>
+    <a class="menu-row" href="my-trips.html#itinerary"><span class="tile"><i class="bi bi-calendar3" aria-hidden="true"></i></span>My itinerary<span class="count-pill" data-count-itinerary>0 planned</span></a>
+    <a class="menu-row" href="my-trips.html#saved"><span class="tile"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>Saved destinations<span class="count-pill" data-count-saved>0 saved</span></a>
+    <a class="menu-row" href="my-trips.html#bookings"><span class="tile"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i></span>My bookings<span class="count-pill" data-count-bookings>0 bookings</span></a>
+    <a class="menu-row" href="my-trips.html#profile"><span class="tile"><i class="bi bi-person-fill" aria-hidden="true"></i></span>My profile</a>
+    <div class="mt-auto"><button type="button" class="menu-row w-100 text-white" style="background:var(--charcoal);color:#fff" data-bs-toggle="modal" data-bs-target="#supportModal"><span class="tile" style="background:#3d3d42;color:#fff;border-color:#3d3d42"><i class="bi bi-headset" aria-hidden="true"></i></span>Support</button></div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="directoryOffcanvas" aria-labelledby="directoryLabel" style="width:min(640px,100vw);background:var(--cream)">
+  <div class="offcanvas-header"><h2 class="offcanvas-title fw-bold" id="directoryLabel"><i class="bi bi-globe2 me-2" style="color:var(--terra)" aria-hidden="true"></i>Countries directory</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close countries directory"></button></div>
+  <div class="offcanvas-body" data-directory>
+    <div class="form-floating mb-3"><input class="form-control" data-dir-search placeholder="Search countries" aria-label="Search countries by name, capital or tagline"><label>Search by name, capital or tagline…</label></div>
+    <ul class="nav nav-pills flex-wrap gap-2 mb-3" data-dir-pills aria-label="Filter countries by continent"></ul>
+    <div class="row row-cols-1 row-cols-sm-2 g-3" data-dir-grid aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="modal fade" id="supportModal" tabindex="-1" aria-labelledby="supportTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:26px;background:var(--cream)">
+    <div class="modal-header border-0"><h2 class="modal-title fw-bold" id="supportTitle"><i class="bi bi-headset me-2" style="color:var(--terra)" aria-hidden="true"></i>Support &amp; FAQ</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close support"></button></div>
+    <div class="modal-body" id="supportContent"></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:26px;background:var(--cream)">
+    <div class="modal-header border-0 pb-0"><h2 class="modal-title fw-bold h4" id="bookingTitle">Book your tour</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close booking"></button></div>
+    <div class="modal-body">
+      <p class="fw-bold mb-0" id="bkTourTitle">Tour</p><p class="text-muted small" id="bkTourMeta"></p>
+      <form id="bookingForm" class="needs-validation" novalidate>
+        <div class="form-floating mb-3"><input class="form-control" id="bkName" placeholder="Full name" required autocomplete="name"><label for="bkName">Full name</label><div class="invalid-feedback">Please enter your name.</div></div>
+        <div class="form-floating mb-3"><input type="email" class="form-control" id="bkEmail" placeholder="name@example.com" required autocomplete="email"><label for="bkEmail">Email</label><div class="invalid-feedback">Please enter a valid email.</div></div>
+        <div class="form-floating mb-3"><input type="date" class="form-control" id="bkDate" required><label for="bkDate">Start date</label><div class="invalid-feedback">Please pick a start date.</div></div>
+        <div class="d-flex align-items-center justify-content-between mb-3"><span class="fw-bold" id="bkTravLabel">Travellers</span><span class="d-inline-flex align-items-center gap-2" role="group" aria-labelledby="bkTravLabel"><button type="button" class="qty-step" id="bkMinus" aria-label="One fewer traveller">−</button><span class="fw-bold fs-5" id="bkTravellers" aria-live="polite">2</span><button type="button" class="qty-step" id="bkPlus" aria-label="One more traveller">+</button></span></div>
+        <div class="d-flex align-items-center justify-content-between bg-white rounded-4 p-3 mb-3"><span class="text-muted">Total price</span><strong class="fs-4" id="bkTotal">$0</strong></div>
+        <button type="submit" class="btn btn-terra w-100 justify-content-center">Confirm booking</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 start-0 p-3" id="toastBox" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data/countries.js"></script>
+<script src="js/data/tours.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
