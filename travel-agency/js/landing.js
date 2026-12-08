@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — landing.js
+   Zi’s Voyages — landing.js
    Hero search · destination cards + continent pills ·
    tours accordion + details modal · contact select/form
    ============================================================ */
@@ -7,7 +7,7 @@
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
-  const money = window.PawFmtUSD;
+  const money = window.ZisFmtUSD;
 
   /* ---------- Hero glass search → country page ---------- */
   const dl = $("#countryList");
@@ -17,7 +17,7 @@
     const q = $("#heroSearch").value.trim().toLowerCase().replace(/\s+/g, "-");
     const hit = window.COUNTRIES.find((c) => c.slug === q || c.name.toLowerCase() === $("#heroSearch").value.trim().toLowerCase() || c.capital.toLowerCase().includes(q));
     if (hit) location.href = "country.html?c=" + hit.slug;
-    else { window.PawToast("Country not found", "Try Namibia, Japan or Greece — or tap “Find your next country”."); }
+    else { window.ZisToast("Country not found", "Try Namibia, Japan or Greece — or tap “Find your next country”."); }
   });
 
   /* ---------- Destinations grid + continent filter pills ---------- */
@@ -33,7 +33,7 @@
     if (!grid) return;
     const list = window.COUNTRIES.filter((c) => continent === "All" || c.continent === continent).slice(0, continent === "All" ? 6 : 12);
     grid.innerHTML = list.map((c) => {
-      const saved = window.PawStore.isCountrySaved(c.slug);
+      const saved = window.ZisStore.isCountrySaved(c.slug);
       return `<div class="col reveal visible"><article class="card dest-card">
         <div class="position-relative">
           <img class="card-img-top" src="${c.heroImage}" alt="Landscape in ${c.name}" loading="lazy" onerror="this.style.opacity=.3">
@@ -46,10 +46,10 @@
           <a href="country.html?c=${c.slug}" class="btn btn-terra align-self-start mt-2">Learn More <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div></article></div>`;
     }).join("");
-    if (window.PawPaintSaveBtns) window.PawPaintSaveBtns();
+    if (window.ZisPaintSaveBtns) window.ZisPaintSaveBtns();
   }
   drawPills(); drawGrid();
-  window.PawOnSavedChange = drawGrid;
+  window.ZisOnSavedChange = drawGrid;
 
   /* ---------- Tours accordion ---------- */
   const acc = $("#toursAccordion");
@@ -87,7 +87,7 @@
   $("#tourModalBook")?.addEventListener("click", () => {
     if (!modalTour) return;
     bootstrap.Modal.getInstance($("#tourModal"))?.hide();
-    setTimeout(() => window.PawOpenBooking(modalTour.id), 350);
+    setTimeout(() => window.ZisOpenBooking(modalTour.id), 350);
   });
 
   /* ---------- Contact: grouped select + validated submit ---------- */
@@ -104,7 +104,7 @@
     if (!form.checkValidity()) return;
     const name = $("#ctName").value.trim().split(" ")[0];
     const c = window.countryBySlug(sel.value);
-    window.PawToast("Message sent 💌", `Thanks ${name || "traveller"} — a human will reply about ${c ? c.name : "your trip"} within one working day.`);
+    window.ZisToast("Message sent 💌", `Thanks ${name || "traveller"} — a human will reply about ${c ? c.name : "your trip"} within one working day.`);
     form.reset(); form.classList.remove("was-validated");
   });
 })();

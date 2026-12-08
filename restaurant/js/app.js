@@ -1,5 +1,5 @@
 /* ============================================================
-   Ìdáná Kitchen — app.js
+   Zi’s Kitchen — app.js
    Menu render · filters · favourites · dish modal · cart ·
    contact validation · toasts · reveal animations
    ============================================================ */
@@ -17,8 +17,8 @@
     get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return k in mem ? mem[k] : fb; } },
     set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* in-memory only */ } }
   };
-  let favourites = new Set(store.get("idana_favs", []));
-  let cart = store.get("idana_cart", []); // [{key,name,option,price,qty,image,alt}]
+  let favourites = new Set(store.get("zis-kitchen_favs", []));
+  let cart = store.get("zis-kitchen_cart", []); // [{key,name,option,price,qty,image,alt}]
 
   const leafSVG = '<svg class="plate-deco" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 14 16 24 16 34a16 16 0 1 1-32 0c0-10 6-20 16-34z" fill="#7DBE8A"/><path d="M32 14v42" stroke="#2E7D32" stroke-width="3"/></svg>';
   const badgeClass = { "Spicy": "badge-spicy", "Vegetarian": "badge-veg", "Chef's special": "badge-chef", "Best seller": "badge-best", "New": "badge-new" };
@@ -114,7 +114,7 @@
     const item = window.MENU_ITEMS.find((i) => i.id === id);
     if (favourites.has(id)) { favourites.delete(id); showToast("Removed from favourites", item ? item.name + " was removed." : ""); }
     else { favourites.add(id); showToast("Saved to favourites ❤️", item ? item.name + " is in your favourites." : ""); }
-    store.set("idana_favs", Array.from(favourites));
+    store.set("zis-kitchen_favs", Array.from(favourites));
     $$(`[data-fav="${id}"]`).forEach((b) => {
       const on = favourites.has(id);
       b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
@@ -134,7 +134,7 @@
     const line = cart.find((l) => l.key === key);
     if (line) line.qty += qty;
     else cart.push({ key, name: item.name, option: opt ? opt.label : "", price: item.price + (opt ? opt.delta : 0), qty, image: item.image, alt: item.alt });
-    store.set("idana_cart", cart); renderCart(); syncCartBadges();
+    store.set("zis-kitchen_cart", cart); renderCart(); syncCartBadges();
     showToast("Added to cart ✺", `${item.name}${opt ? " — " + opt.label : ""} × ${qty}`);
   }
   function renderCart() {
@@ -153,9 +153,9 @@
           </div>
           <button type="button" class="btn btn-link text-danger p-2" data-cart-remove="${idx}" aria-label="Remove ${l.name} from cart"><i class="bi bi-trash" aria-hidden="true"></i></button>
         </div>`).join("");
-      $$("[data-cart-plus]").forEach((b) => b.addEventListener("click", () => { cart[+b.dataset.cartPlus].qty++; store.set("idana_cart", cart); renderCart(); syncCartBadges(); }));
-      $$("[data-cart-minus]").forEach((b) => b.addEventListener("click", () => { const l = cart[+b.dataset.cartMinus]; l.qty--; if (l.qty <= 0) cart.splice(+b.dataset.cartMinus, 1); store.set("idana_cart", cart); renderCart(); syncCartBadges(); }));
-      $$("[data-cart-remove]").forEach((b) => b.addEventListener("click", () => { cart.splice(+b.dataset.cartRemove, 1); store.set("idana_cart", cart); renderCart(); syncCartBadges(); }));
+      $$("[data-cart-plus]").forEach((b) => b.addEventListener("click", () => { cart[+b.dataset.cartPlus].qty++; store.set("zis-kitchen_cart", cart); renderCart(); syncCartBadges(); }));
+      $$("[data-cart-minus]").forEach((b) => b.addEventListener("click", () => { const l = cart[+b.dataset.cartMinus]; l.qty--; if (l.qty <= 0) cart.splice(+b.dataset.cartMinus, 1); store.set("zis-kitchen_cart", cart); renderCart(); syncCartBadges(); }));
+      $$("[data-cart-remove]").forEach((b) => b.addEventListener("click", () => { cart.splice(+b.dataset.cartRemove, 1); store.set("zis-kitchen_cart", cart); renderCart(); syncCartBadges(); }));
     }
     $("#cartSubtotal").textContent = fmt(cartTotal());
     const co = $("#checkoutBtn"); if (co) co.disabled = !cart.length;
@@ -163,7 +163,7 @@
   $("#checkoutBtn")?.addEventListener("click", () => {
     if (!cart.length) return;
     const total = fmt(cartTotal()); const n = cartCount();
-    cart = []; store.set("idana_cart", cart); renderCart(); syncCartBadges();
+    cart = []; store.set("zis-kitchen_cart", cart); renderCart(); syncCartBadges();
     const oc = document.getElementById("cartOffcanvas");
     bootstrap.Offcanvas.getInstance(oc)?.hide();
     showToast("Order confirmed 🎉", `${n} item(s) · ${total}. We'll call you shortly to confirm.`);

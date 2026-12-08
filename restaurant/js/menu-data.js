@@ -1,5 +1,5 @@
 /* ============================================================
-   Ìdáná Kitchen — menu data (rendered by app.js)
+   Zi’s Kitchen — menu data (rendered by app.js)
    Prices are in Naira (NGN). Badges: Spicy / Vegetarian /
    Chef's special / Best seller / New.
    ============================================================ */

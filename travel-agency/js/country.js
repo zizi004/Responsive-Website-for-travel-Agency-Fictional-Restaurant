@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — country.js ("window into a country")
+   Zi’s Voyages — country.js ("window into a country")
    Pass flip · 3D diorama (drag/parallax/keys/tilt) · Open-Meteo
    weather · live clock · REST Countries facts · converter ·
    Leaflet map · synced experiences · phrases · tours
@@ -13,13 +13,13 @@
   const country = slug ? window.countryBySlug(slug) : null;
 
   if (!country) {
-    document.title = "Country not found — Pawtrail Voyages";
+    document.title = "Country not found — Zi’s Voyages";
     $("#countryContent")?.classList.add("d-none");
     $("#notFound")?.classList.remove("d-none");
     return;
   }
   document.documentElement.style.setProperty("--accent", country.accent);
-  document.title = country.flagEmoji + " " + country.name + " — " + country.tagline + " | Pawtrail Voyages";
+  document.title = country.flagEmoji + " " + country.name + " — " + country.tagline + " | Zi’s Voyages";
   const md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute("content", country.intro);
 
@@ -31,8 +31,8 @@
   const saveBtn = $("#saveCountryBtn");
   saveBtn.dataset.saveCountry = country.slug;
   saveBtn.setAttribute("aria-label", "Save " + country.name + " destination");
-  if (window.PawPaintSaveBtns) window.PawPaintSaveBtns();
-  if (window.PawRefreshChrome) window.PawRefreshChrome();
+  if (window.ZisPaintSaveBtns) window.ZisPaintSaveBtns();
+  if (window.ZisRefreshChrome) window.ZisRefreshChrome();
 
   /* ---------- Pass card ---------- */
   $("#passEyebrow").textContent = country.continent === "Africa" ? "Safari Pass" : country.name + " Pass";
@@ -40,20 +40,20 @@
   $("#passTagline").textContent = country.tagline;
   $("#passBackCountry").textContent = country.name;
   $("#passPerks").innerHTML = country.passPerks.map((p) => `<span class="text-center"><i class="bi ${p.icon} fs-5 d-block" style="color:var(--terra)" aria-hidden="true"></i><strong class="d-block small">${p.title}</strong><span class="small text-muted">${p.sub}</span></span>`).join("");
-  const passNum = "PAW-" + country.isoCode + "-" + Math.floor(1000 + Math.random() * 9000);
+  const passNum = "ZIS-" + country.isoCode + "-" + Math.floor(1000 + Math.random() * 9000);
   $("#passNumber").textContent = passNum;
   let passIssued = false;
   function flipPass() {
     const inner = $("#passInner");
     inner.classList.toggle("flipped");
     const back = inner.querySelector(".pass-back"); if (back) back.setAttribute("aria-hidden", inner.classList.contains("flipped") ? "false" : "true");
-    if (!passIssued) { passIssued = true; window.PawToast("Pass issued 🎫", country.name + " pass " + passNum + " is ready."); }
+    if (!passIssued) { passIssued = true; window.ZisToast("Pass issued 🎫", country.name + " pass " + passNum + " is ready."); }
   }
   $("#passStub")?.addEventListener("click", flipPass);
   $("#passAddItinerary")?.addEventListener("click", () => {
-    window.PawStore.addToItinerary({ countrySlug: country.slug, countryName: country.name, name: country.name + " Pass (" + passNum + ")", durationHrs: country.attractions.reduce((s, a) => s + a.durationHrs, 0), image: country.heroImage, kind: "pass" });
-    if (window.PawRefreshChrome) window.PawRefreshChrome();
-    window.PawToast("Added to your itinerary 🗺️", country.name + " Pass was added. <a class=\"text-white fw-bold\" href=\"my-trips.html#itinerary\">View itinerary</a>");
+    window.ZisStore.addToItinerary({ countrySlug: country.slug, countryName: country.name, name: country.name + " Pass (" + passNum + ")", durationHrs: country.attractions.reduce((s, a) => s + a.durationHrs, 0), image: country.heroImage, kind: "pass" });
+    if (window.ZisRefreshChrome) window.ZisRefreshChrome();
+    window.ZisToast("Added to your itinerary 🗺️", country.name + " Pass was added. <a class=\"text-white fw-bold\" href=\"my-trips.html#itinerary\">View itinerary</a>");
   });
 
   /* ---------- Timed fetch helper ---------- */
@@ -177,8 +177,8 @@
       try {
         if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === "function") { const p = await DeviceOrientationEvent.requestPermission(); if (p !== "granted") throw 0; }
         window.addEventListener("deviceorientation", (ev) => { if (ev.gamma == null) return; rotZ = Math.max(-75, Math.min(15, BASE.z + ev.gamma * 0.6)); rotX = Math.max(32, Math.min(72, BASE.x - (ev.beta - 45) * 0.2)); applySlab(); });
-        window.PawToast("Device tilt on", "Tilt your phone to spin the diorama.");
-      } catch (e) { window.PawToast("Tilt unavailable", "Drag the diorama or use arrow keys instead."); }
+        window.ZisToast("Device tilt on", "Tilt your phone to spin the diorama.");
+      } catch (e) { window.ZisToast("Tilt unavailable", "Drag the diorama or use arrow keys instead."); }
     });
   }
   $("#dioReset")?.addEventListener("click", () => { rotX = BASE.x; rotZ = BASE.z; scale = 1; applySlab(); });
@@ -219,7 +219,7 @@
   function renderExperiences() {
     const list = showAll ? country.attractions : country.attractions.slice(0, 3);
     $("#expList").innerHTML = list.map((a) => {
-      const saved = window.PawStore.isExperienceSaved(country.slug, a.name);
+      const saved = window.ZisStore.isExperienceSaved(country.slug, a.name);
       return `<div class="d-flex align-items-center gap-1 border-bottom">
         <button type="button" class="exp-row flex-grow-1 ${selected === a.name ? "highlighted" : ""}" data-exp="${a.name}" aria-label="Show ${a.name} on diorama and map">
           <img src="${a.image}" alt="" loading="lazy" onerror="this.style.opacity=.3">
@@ -234,10 +234,10 @@
     $$("#expList [data-bs-toggle='tooltip']").forEach((el) => { if (!el._tip) el._tip = new bootstrap.Tooltip(el); });
   }
   function toggleExpSaved(name) {
-    const on = window.PawStore.toggleExperience(country.slug, name);
+    const on = window.ZisStore.toggleExperience(country.slug, name);
     renderExperiences(); syncPanelSave();
-    if (window.PawRefreshChrome) window.PawRefreshChrome();
-    window.PawToast(on ? "Experience saved 🔖" : "Removed from saved", name + (on ? " is in My Trips → Saved." : " was removed."));
+    if (window.ZisRefreshChrome) window.ZisRefreshChrome();
+    window.ZisToast(on ? "Experience saved 🔖" : "Removed from saved", name + (on ? " is in My Trips → Saved." : " was removed."));
   }
   $("#viewAllExp")?.addEventListener("click", () => { showAll = !showAll; $("#viewAllExp").setAttribute("aria-expanded", showAll); renderExperiences(); });
   renderExperiences();
@@ -245,7 +245,7 @@
   /* ---------- Spotlight sync: pin ↔ panel ↔ map ↔ list ---------- */
   function syncPanelSave() {
     const b = $("#panelSave"); if (!selected) return;
-    const on = window.PawStore.isExperienceSaved(country.slug, selected);
+    const on = window.ZisStore.isExperienceSaved(country.slug, selected);
     b.innerHTML = `<i class="bi ${on ? "bi-bookmark-fill" : "bi-bookmark"}" aria-hidden="true"></i> ${on ? "Saved" : "Save"}`;
     b.setAttribute("aria-pressed", on);
   }
@@ -262,11 +262,11 @@
   }
   $("#panelSave")?.addEventListener("click", () => { if (selected) toggleExpSaved(selected); });
   $("#panelAdd")?.addEventListener("click", () => {
-    if (!selected) { window.PawToast("Pick a pin first", "Tap an attraction pin on the 3D land to add it."); return; }
+    if (!selected) { window.ZisToast("Pick a pin first", "Tap an attraction pin on the 3D land to add it."); return; }
     const a = country.attractions.find((x) => x.name === selected);
-    window.PawStore.addToItinerary({ countrySlug: country.slug, countryName: country.name, name: a.name, durationHrs: a.durationHrs, image: a.image, kind: "experience" });
-    if (window.PawRefreshChrome) window.PawRefreshChrome();
-    window.PawToast("Added to your itinerary 🗺️", a.name + " · " + a.durationHrs + " hrs. <a class=\"text-white fw-bold\" href=\"my-trips.html#itinerary\">View itinerary</a>");
+    window.ZisStore.addToItinerary({ countrySlug: country.slug, countryName: country.name, name: a.name, durationHrs: a.durationHrs, image: a.image, kind: "experience" });
+    if (window.ZisRefreshChrome) window.ZisRefreshChrome();
+    window.ZisToast("Added to your itinerary 🗺️", a.name + " · " + a.durationHrs + " hrs. <a class=\"text-white fw-bold\" href=\"my-trips.html#itinerary\">View itinerary</a>");
   });
   if (country.attractions[0]) selectAttraction(country.attractions[0].name, false);
 
@@ -290,7 +290,7 @@
   const tours = (country.tourIds || []).map(window.tourById).filter(Boolean);
   $$(".related-country-name").forEach((el) => el.textContent = country.name);
   $("#relatedTours").innerHTML = tours.length ? tours.map((t, i) => `
-    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button ${i ? "collapsed" : ""}" type="button" data-bs-toggle="collapse" data-bs-target="#rt${i}" aria-expanded="${!i}" aria-controls="rt${i}"><span class="me-2">${t.title}</span><span class="badge rounded-pill text-bg-dark ms-auto me-2">${t.days} days</span><span class="badge rounded-pill" style="background:var(--terra)">${window.PawFmtUSD(t.priceUSD)}</span></button></h3>
+    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button ${i ? "collapsed" : ""}" type="button" data-bs-toggle="collapse" data-bs-target="#rt${i}" aria-expanded="${!i}" aria-controls="rt${i}"><span class="me-2">${t.title}</span><span class="badge rounded-pill text-bg-dark ms-auto me-2">${t.days} days</span><span class="badge rounded-pill" style="background:var(--terra)">${window.ZisFmtUSD(t.priceUSD)}</span></button></h3>
     <div id="rt${i}" class="accordion-collapse collapse ${i ? "" : "show"}" data-bs-parent="#relatedTours"><div class="accordion-body"><p class="text-muted">${t.description}</p><ul>${t.highlights.map((h) => `<li>${h}</li>`).join("")}</ul><button type="button" class="btn btn-terra" data-book-tour="${t.id}">Book now</button></div></div></div>`).join("")
     : `<p class="text-muted">No packaged tours for ${country.name} yet — build your own window below with the experiences.</p>`;
 

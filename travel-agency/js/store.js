@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — store.js (shared localStorage helpers)
+   Zi’s Voyages — store.js (shared localStorage helpers)
    Every read/write is wrapped in try/catch with in-memory fallback.
    State: profile, saved countries, saved experiences,
    itinerary items, bookings.
@@ -9,9 +9,9 @@
   const mem = {};
   function get(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return k in mem ? mem[k] : fb; } }
   function set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* in-memory only */ } }
-  const K = { profile: "paw_profile", countries: "paw_saved_countries", experiences: "paw_saved_experiences", itinerary: "paw_itinerary", bookings: "paw_bookings" };
+  const K = { profile: "zis-voyages_profile", countries: "zis-voyages_saved_countries", experiences: "zis-voyages_saved_experiences", itinerary: "zis-voyages_itinerary", bookings: "zis-voyages_bookings" };
   const defaultProfile = () => ({ name: "Explorer", email: "", homeCountry: "", styles: [] });
-  window.PawStore = {
+  window.ZisStore = {
     getProfile() { return Object.assign(defaultProfile(), get(K.profile, {})); },
     setProfile(p) { set(K.profile, Object.assign(defaultProfile(), p)); },
     savedCountries() { return get(K.countries, []); },

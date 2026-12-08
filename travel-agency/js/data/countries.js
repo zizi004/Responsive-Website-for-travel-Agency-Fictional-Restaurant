@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — country data (12 countries, 2 per continent)
+   Zi’s Voyages — country data (12 countries, 2 per continent)
    Each: slug, name, continent, flag, iso, tagline, intro, accent,
    hero/landscape images, lat/lng, timezone, currency, best time,
    pass perks, attractions (with diorama x/y %), phrases, facts, tours.

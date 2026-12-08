@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — tour packages (landing accordion + country pages)
+   Zi’s Voyages — tour packages (landing accordion + country pages)
    ============================================================ */
 const TIMG = (id) => "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=1000&q=80";
 window.TOURS = [

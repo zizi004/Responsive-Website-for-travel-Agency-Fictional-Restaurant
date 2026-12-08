@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — main.js (shared UI for every page)
+   Zi’s Voyages — main.js (shared UI for every page)
    Navbar shadow · offcanvas main menu counts/greeting ·
    Countries directory (search + continent pills) · support
    modal + FAQ accordion · booking modal · toasts · reveal
@@ -10,10 +10,10 @@
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const moneyUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
-  window.PawFmtUSD = (n) => moneyUSD.format(n);
+  window.ZisFmtUSD = (n) => moneyUSD.format(n);
 
   /* ---------- Toasts ---------- */
-  window.PawToast = function (title, msg) {
+  window.ZisToast = function (title, msg) {
     const box = $("#toastBox"); if (!box) return;
     const el = document.createElement("div");
     el.className = "toast align-items-center text-bg-dark border-0"; el.setAttribute("role", "status");
@@ -25,7 +25,7 @@
 
   /* ---------- Greeting + live counts ---------- */
   function refreshChrome() {
-    const store = window.PawStore; if (!store) return;
+    const store = window.ZisStore; if (!store) return;
     const p = store.getProfile();
     $$("[data-greeting]").forEach((el) => el.textContent = "Hello, " + (p.name || "Explorer") + " 👋");
     const c = store.counts();
@@ -35,32 +35,32 @@
     const av = $("[data-avatar-initial]");
     if (av) av.textContent = (p.name || "E").trim().charAt(0).toUpperCase();
   }
-  window.PawRefreshChrome = refreshChrome;
+  window.ZisRefreshChrome = refreshChrome;
 
   /* ---------- Save-country heart (any [data-save-country]) ---------- */
   function paintSaveBtns() {
     $$("[data-save-country]").forEach((b) => {
-      const on = window.PawStore.isCountrySaved(b.dataset.saveCountry);
+      const on = window.ZisStore.isCountrySaved(b.dataset.saveCountry);
       b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
       b.setAttribute("aria-label", (on ? "Remove " : "Save ") + b.dataset.saveCountry + " destination");
       const i = b.querySelector("i"); if (i) i.className = "bi " + (on ? "bi-heart-fill" : "bi-heart");
     });
   }
-  window.PawPaintSaveBtns = paintSaveBtns;
+  window.ZisPaintSaveBtns = paintSaveBtns;
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-save-country]"); if (!b) return;
     e.preventDefault();
     const slug = b.dataset.saveCountry;
-    const on = window.PawStore.toggleCountry(slug);
+    const on = window.ZisStore.toggleCountry(slug);
     paintSaveBtns(); refreshChrome();
     const c = window.countryBySlug ? window.countryBySlug(slug) : null;
-    window.PawToast(on ? "Destination saved ❤️" : "Removed from saved", (c ? c.name : slug) + (on ? " is in your Saved destinations." : " was removed from Saved."));
-    if (window.PawOnSavedChange) window.PawOnSavedChange();
+    window.ZisToast(on ? "Destination saved ❤️" : "Removed from saved", (c ? c.name : slug) + (on ? " is in your Saved destinations." : " was removed from Saved."));
+    if (window.ZisOnSavedChange) window.ZisOnSavedChange();
   });
 
   /* ---------- Countries directory (offcanvas + countries.html) ---------- */
   function tileHTML(c) {
-    const saved = window.PawStore.isCountrySaved(c.slug);
+    const saved = window.ZisStore.isCountrySaved(c.slug);
     return `<div class="col">
       <div class="dir-tile h-100 d-flex flex-column" role="group" aria-label="${c.name}">
         <div class="position-relative">
@@ -111,7 +111,7 @@
   const supportBody = $("#supportContent");
   if (supportBody) {
     supportBody.innerHTML = `
-      <p class="text-muted">Real humans, 7 days a week, 8:00–22:00. Email <a href="mailto:support@pawtrail.travel">support@pawtrail.travel</a> or call +234 201 000 1111.</p>
+      <p class="text-muted">Real humans, 7 days a week, 8:00–22:00. Email <a href="mailto:support@zisvoyages.com">support@zisvoyages.com</a> or call +234 201 000 1111.</p>
       <div class="accordion" id="faqAccordion">
         ${[["Can I change my tour dates?","Yes — open My Trips → Bookings and cancel, then rebook the new date. For date changes within 7 days of departure, email us and we will move you free of charge."],
            ["What is included in a tour price?","Stays, guiding, listed activities and transfers between listed stops. International flights and travel insurance are not included."],
@@ -129,15 +129,15 @@
     bookingTravellers = Math.max(1, Math.min(20, n));
     const t = $("#bkTravellers"); if (t) t.textContent = bookingTravellers;
     const total = $("#bkTotal");
-    if (total && bookingTour) total.textContent = window.PawFmtUSD(bookingTour.priceUSD * bookingTravellers);
+    if (total && bookingTour) total.textContent = window.ZisFmtUSD(bookingTour.priceUSD * bookingTravellers);
   }
-  window.PawOpenBooking = function (tourId) {
+  window.ZisOpenBooking = function (tourId) {
     const tour = window.TOURS ? window.TOURS.find((t) => t.id === tourId) : null;
     if (!tour) return;
     bookingTour = tour;
     $("#bkTourTitle").textContent = tour.title;
-    $("#bkTourMeta").textContent = `${tour.countryName} · ${tour.days} days · ${window.PawFmtUSD(tour.priceUSD)} per traveller`;
-    const p = window.PawStore.getProfile();
+    $("#bkTourMeta").textContent = `${tour.countryName} · ${tour.days} days · ${window.ZisFmtUSD(tour.priceUSD)} per traveller`;
+    const p = window.ZisStore.getProfile();
     if (bName && !bName.value) bName.value = p.name && p.name !== "Explorer" ? p.name : "";
     if (bEmail && !bEmail.value) bEmail.value = p.email || "";
     if (bDate) { const d = new Date(); d.setDate(d.getDate() + 7); bDate.min = new Date().toISOString().split("T")[0]; if (!bDate.value) bDate.value = d.toISOString().split("T")[0]; }
@@ -151,16 +151,16 @@
     e.preventDefault(); e.stopPropagation();
     const form = e.target; form.classList.add("was-validated");
     if (!form.checkValidity() || !bookingTour) return;
-    const ref = "PAW-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+    const ref = "ZIS-" + Math.random().toString(36).slice(2, 7).toUpperCase();
     const booking = { ref, tourId: bookingTour.id, tourTitle: bookingTour.title, countryName: bookingTour.countryName, countrySlug: bookingTour.countrySlug, date: bDate.value, travellers: bookingTravellers, totalUSD: bookingTour.priceUSD * bookingTravellers, name: bName.value.trim(), status: "Confirmed", createdAt: new Date().toISOString() };
-    window.PawStore.addBooking(booking); refreshChrome();
+    window.ZisStore.addBooking(booking); refreshChrome();
     bootstrap.Modal.getInstance(bModalEl)?.hide();
-    window.PawToast("Booking confirmed 🎉", `${booking.tourTitle} · ${window.PawFmtUSD(booking.totalUSD)} · Ref ${ref}. <a class="text-white fw-bold" href="my-trips.html#bookings">View My Bookings</a>`);
+    window.ZisToast("Booking confirmed 🎉", `${booking.tourTitle} · ${window.ZisFmtUSD(booking.totalUSD)} · Ref ${ref}. <a class="text-white fw-bold" href="my-trips.html#bookings">View My Bookings</a>`);
     form.reset();
   });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-book-tour]"); if (!b) return;
-    e.preventDefault(); window.PawOpenBooking(b.dataset.bookTour);
+    e.preventDefault(); window.ZisOpenBooking(b.dataset.bookTour);
   });
 
   /* ---------- Navbar shadow, active bottom tab, year, reveal ---------- */

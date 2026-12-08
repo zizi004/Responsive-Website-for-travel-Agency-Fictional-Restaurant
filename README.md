@@ -7,8 +7,8 @@ Both sites work opened directly from disk and served via GitHub Pages (relative 
 ## Live links
 
 - **Home (chooser):** https://zizi004.github.io/Responsive-Website-for-travel-Agency-Fictional-Restaurant/
-- **Restaurant — Ìdáná Kitchen:** https://zizi004.github.io/Responsive-Website-for-travel-Agency-Fictional-Restaurant/restaurant/
-- **Travel agency — Pawtrail Voyages:** https://zizi004.github.io/Responsive-Website-for-travel-Agency-Fictional-Restaurant/travel-agency/
+- **Restaurant — Zi’s Kitchen:** https://zizi004.github.io/Responsive-Website-for-travel-Agency-Fictional-Restaurant/restaurant/
+- **Travel agency — Zi’s Voyages:** https://zizi004.github.io/Responsive-Website-for-travel-Agency-Fictional-Restaurant/travel-agency/
 
 Repository: https://github.com/zizi004/Responsive-Website-for-travel-Agency-Fictional-Restaurant
 
@@ -21,7 +21,7 @@ python3 -m http.server 8000
 # then visit http://localhost:8000/
 ```
 
-## Project 1 — Ìdáná Kitchen (Restaurant: "Bootstrap & Grid System")
+## Project 1 — Zi’s Kitchen (Restaurant: "Bootstrap & Grid System")
 
 Modern Nigerian restaurant: dusty-rose / cream / wine-red palette, Playfair Display
 headlines, frosted-glass menu cards (circular plates, heart favourite, pill Add button),
@@ -39,7 +39,7 @@ localStorage persistence. Prices in Naira via `Intl.NumberFormat('en-NG', …NGN
 | Footer wordmark, year via JS, social icon buttons | `restaurant/index.html` footer |
 | Cards, badges, modal, offcanvas, toasts, tooltips, button group | Throughout `restaurant/index.html` / `app.js` |
 
-## Project 2 — Pawtrail Voyages (Travel Agency: "Bootstrap Components")
+## Project 2 — Zi’s Voyages (Travel Agency: "Bootstrap Components")
 
 Warm-cream / terracotta claymorphic design. 12 countries (2 per continent), each with a
 "window" page: perforated Pass card, CSS-3D rotatable diorama slab with upright pins,

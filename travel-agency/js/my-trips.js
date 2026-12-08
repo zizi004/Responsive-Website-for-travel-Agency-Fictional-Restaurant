@@ -1,5 +1,5 @@
 /* ============================================================
-   Pawtrail Voyages — my-trips.js
+   Zi’s Voyages — my-trips.js
    Tabs (hash deep-link) · itinerary reorder/drag/days ·
    saved cards · booking tickets + cancel · profile + stats
    ============================================================ */
@@ -7,7 +7,7 @@
   "use strict";
   const $ = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
-  const store = window.PawStore;
+  const store = window.ZisStore;
 
   /* ---------- Deep-link tabs via #hash ---------- */
   const TABS = ["itinerary", "saved", "bookings", "profile"];
@@ -43,7 +43,7 @@
     $("#statPlanned").textContent = store.itinerary().length;
     $("#statBookings").textContent = store.bookings().length;
     const av = $("[data-avatar-initial]"); if (av) av.textContent = (p.name || "E").trim().charAt(0).toUpperCase();
-    if (window.PawRefreshChrome) window.PawRefreshChrome();
+    if (window.ZisRefreshChrome) window.ZisRefreshChrome();
   }
 
   /* ---------- Itinerary: grouped, reorderable, day numbers ---------- */
@@ -81,7 +81,7 @@
     const save = () => { store.setItinerary(items.map(({ _i, ...rest }) => rest)); renderStats(); };
     $$("[data-up]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.up; if (i > 0) { [items[i - 1], items[i]] = [items[i], items[i - 1]]; save(); renderItinerary(); } }));
     $$("[data-down]").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.down; if (i < items.length - 1) { [items[i + 1], items[i]] = [items[i], items[i + 1]]; save(); renderItinerary(); } }));
-    $$("[data-remove]").forEach((b) => b.addEventListener("click", () => { items.splice(+b.dataset.remove, 1); save(); renderItinerary(); window.PawToast("Removed", "That stop left your itinerary."); }));
+    $$("[data-remove]").forEach((b) => b.addEventListener("click", () => { items.splice(+b.dataset.remove, 1); save(); renderItinerary(); window.ZisToast("Removed", "That stop left your itinerary."); }));
     $$("[data-day]").forEach((inp) => inp.addEventListener("change", () => { const it = items.find((x) => x._i === +inp.dataset.day); if (it) it.day = Math.max(1, parseInt(inp.value, 10) || 1); save(); renderItinerary(); }));
     /* HTML5 drag & drop (keyboard fallback = arrow buttons above) */
     $$(".itin-item").forEach((el) => {
@@ -95,8 +95,8 @@
     });
   }
   $("#clearItineraryBtn")?.addEventListener("click", () => {
-    if (!store.itinerary().length) { window.PawToast("Already empty", "Nothing to clear."); return; }
-    askConfirm("Clear your itinerary?", "Every planned stop will be removed. Saved destinations and bookings stay untouched.", () => { store.setItinerary([]); renderItinerary(); renderStats(); window.PawToast("Itinerary cleared", "A fresh map awaits."); });
+    if (!store.itinerary().length) { window.ZisToast("Already empty", "Nothing to clear."); return; }
+    askConfirm("Clear your itinerary?", "Every planned stop will be removed. Saved destinations and bookings stay untouched.", () => { store.setItinerary([]); renderItinerary(); renderStats(); window.ZisToast("Itinerary cleared", "A fresh map awaits."); });
   });
 
   /* ---------- Saved destinations & experiences ---------- */
@@ -122,7 +122,7 @@
     });
     box.innerHTML = html.join("");
     $("#savedEmpty").classList.toggle("d-none", html.length > 0);
-    $$("[data-unsave-country]").forEach((b) => b.addEventListener("click", () => { store.toggleCountry(b.dataset.unsaveCountry); renderSaved(); renderStats(); if (window.PawPaintSaveBtns) window.PawPaintSaveBtns(); }));
+    $$("[data-unsave-country]").forEach((b) => b.addEventListener("click", () => { store.toggleCountry(b.dataset.unsaveCountry); renderSaved(); renderStats(); if (window.ZisPaintSaveBtns) window.ZisPaintSaveBtns(); }));
     $$("[data-unsave-exp]").forEach((b) => b.addEventListener("click", () => { const [s, n] = b.dataset.unsaveExp.split("|"); store.toggleExperience(s, n); renderSaved(); renderStats(); }));
   }
 
@@ -140,7 +140,7 @@
             <h3 class="h5 fw-bold mb-1">${b.tourTitle}</h3>
             <p class="text-muted small mb-0"><i class="bi bi-calendar-event me-1" aria-hidden="true"></i>${fmtDate(b.date)} · <i class="bi bi-people me-1" aria-hidden="true"></i>${b.travellers} traveller(s) · booked for ${b.name || "you"}</p>
           </div>
-          <div class="col-md-3"><p class="small text-muted mb-0">Total</p><p class="h4 fw-bold mb-0">${window.PawFmtUSD(b.totalUSD)}</p></div>
+          <div class="col-md-3"><p class="small text-muted mb-0">Total</p><p class="h4 fw-bold mb-0">${window.ZisFmtUSD(b.totalUSD)}</p></div>
           <div class="col-md-2 text-md-end">
             <a class="btn btn-outline-dark rounded-pill fw-bold px-3 mb-2 d-block" href="country.html?c=${b.countrySlug}" style="min-height:44px">View country</a>
             <button type="button" class="btn btn-outline-danger rounded-pill fw-bold px-3 w-100" data-cancel="${i}" style="min-height:44px">Cancel booking</button>
@@ -151,7 +151,7 @@
       const b = store.bookings()[+btn.dataset.cancel]; if (!b) return;
       askConfirm("Cancel this booking?", `${b.tourTitle} (Ref ${b.ref}) will be cancelled. This can't be undone — but the country window will still be here.`, () => {
         const arr = store.bookings(); arr.splice(+btn.dataset.cancel, 1); store.setBookings(arr);
-        renderBookings(); renderStats(); window.PawToast("Booking cancelled", b.ref + " was cancelled. No charge was taken.");
+        renderBookings(); renderStats(); window.ZisToast("Booking cancelled", b.ref + " was cancelled. No charge was taken.");
       });
     }));
   }
@@ -173,7 +173,7 @@
     if (!form.checkValidity()) return;
     store.setProfile({ name: $("#pfName").value.trim(), email: $("#pfEmail").value.trim(), homeCountry: homeSel.value, styles: $$("#styleChips input:checked").map((c) => c.value) });
     renderStats();
-    window.PawToast("Profile saved 💌", "Hello, " + $("#pfName").value.trim().split(" ")[0] + " — every greeting on the site now uses your name.");
+    window.ZisToast("Profile saved 💌", "Hello, " + $("#pfName").value.trim().split(" ")[0] + " — every greeting on the site now uses your name.");
     form.classList.remove("was-validated");
   });
 
