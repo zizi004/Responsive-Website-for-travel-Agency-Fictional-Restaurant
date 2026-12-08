@@ -32,7 +32,7 @@ localStorage persistence. Prices in Naira via `Intl.NumberFormat('en-NG', …NGN
 |---|---|
 | Sticky translucent navbar, 4 links + cart + Order pill, hamburger, Scrollspy | `restaurant/index.html` header (`navbar-expand-lg`, `data-bs-spy="scroll"`) |
 | Full-viewport hero, centred flex, two-line serif headline, View Menu | `restaurant/index.html` `#home` hero section |
-| Menu grid `row-cols-2 / md:3 / lg:4`, 26 dishes from `menu-data.js` | `#menu` section + `restaurant/js/menu-data.js` + `app.js` render |
+| Menu grid `row-cols-2 / md:3 / lg:4`, 25 dishes from `menu-data.js` (local Wikimedia Commons photos in `restaurant/images/dishes/`) | `#menu` section + `restaurant/js/menu-data.js` + `app.js` render |
 | Seasonal Specials strip (col-lg-3 + col-lg-9) | `#specials` section |
 | About Us two-column + stat card + 3-stat nested row | `#about` section |
 | Contact floating-label form + validation + toast, beside details/map card | `#contact` section |
@@ -70,6 +70,38 @@ phrase flip cards, related tours. My Trips: itinerary / saved / bookings / profi
 - REST Countries `alpha/{iso}` — capital, population, currency, languages (data file is fallback).
 - Leaflet + OpenStreetMap tiles — interactive maps.
 - Unsplash images — photography (each URL verified HTTP 200; `onerror` gradient fallback).
+
+## Image credits (restaurant dish photos)
+
+Every dish photo in `restaurant/images/dishes/` is from [Wikimedia Commons](https://commons.wikimedia.org), downloaded at ~800px wide. Licences require attribution — author and licence for each file (via its Commons file page) are listed below. Files are resized/thumbnail crops of the Commons originals.
+
+| Local file | Dish | Wikimedia Commons source | Author | Licence |
+|---|---|---|---|---|
+| `restaurant/images/dishes/puff-puff.jpg` | Puff-Puff | [File:Nigerian-puff-puff-recipe.jpg](https://commons.wikimedia.org/wiki/File:Nigerian-puff-puff-recipe.jpg) | Afrolems | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/akara-pap.jpg` | Akara with Pap | [File:Akara with yagi.jpg](https://commons.wikimedia.org/wiki/File:Akara_with_yagi.jpg) | Matino183 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/peppered-snail.jpg` | Peppered Snail | [File:Peppered Snail . 1.jpg](https://commons.wikimedia.org/wiki/File:Peppered_Snail_._1.jpg) | Aderiqueza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/spring-rolls.jpg` | Spring Rolls | [File:Golden Vegetable Spring Rolls Served with Dipping Sauce.jpg](https://commons.wikimedia.org/wiki/File:Golden_Vegetable_Spring_Rolls_Served_with_Dipping_Sauce.jpg) | Srujanabotcha | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/party-jollof.jpg` | Party Jollof Rice | [File:Jollof rice and Dodo.jpg](https://commons.wikimedia.org/wiki/File:Jollof_rice_and_Dodo.jpg) | Skarfmacaronne | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/ofada.jpg` | Ofada Rice & Ayamase | [File:Ofada Rice.jpg](https://commons.wikimedia.org/wiki/File:Ofada_Rice.jpg) | Ijeoma | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/coconut-fried-rice.jpg` | Coconut Fried Rice | [File:Coconut Fried Rice.jpg](https://commons.wikimedia.org/wiki/File:Coconut_Fried_Rice.jpg) | Aderiqueza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/egusi.jpg` | Egusi Soup | [File:Egusi soup with pounded yam and assorted meats.jpg](https://commons.wikimedia.org/wiki/File:Egusi_soup_with_pounded_yam_and_assorted_meats.jpg) | Onyenachi64 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/efo-riro-amala.jpg` | Efo Riro with Amala | [File:Efo riro (Vegetable Soup).jpg](https://commons.wikimedia.org/wiki/File:Efo_riro_(Vegetable_Soup).jpg) | Aderiqueza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/ogbono.jpg` | Ogbono Soup with Eba | [File:Ogbono soup 20th April.jpg](https://commons.wikimedia.org/wiki/File:Ogbono_soup_20th_April.jpg) | Sasu photography | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/banga-starch.jpg` | Banga Soup with Starch | [File:Banga Soup.jpg](https://commons.wikimedia.org/wiki/File:Banga_Soup.jpg) | Ehinomen55 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/catfish-pepper-soup.jpg` | Catfish Pepper Soup | [File:Catfish pepper soup with vegetables.jpg](https://commons.wikimedia.org/wiki/File:Catfish_pepper_soup_with_vegetables.jpg) | Halima Waziri | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/beef-suya.jpg` | Beef Suya | [File:Suya with pepper sauce.jpg](https://commons.wikimedia.org/wiki/File:Suya_with_pepper_sauce.jpg) | Bukky658 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/asun.jpg` | Asun | [File:Goat meat Asun.jpg](https://commons.wikimedia.org/wiki/File:Goat_meat_Asun.jpg) | Edriiic | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/grilled-fish.jpg` | Grilled Fish | [File:Grilled fish in Northern Nigeria.jpg](https://commons.wikimedia.org/wiki/File:Grilled_fish_in_Northern_Nigeria.jpg) | Zahraswaty | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/nkwobi.jpg` | Nkwobi | [File:Meat sauce ( Nkwobi) Nigerian dish).jpg](https://commons.wikimedia.org/wiki/File:Meat_sauce_(_Nkwobi)_Nigerian_dish).jpg) | Beendy234 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/dodo.jpg` | Dodo | [File:Fried Plantain (Dòdò).jpg](https://commons.wikimedia.org/wiki/File:Fried_Plantain_(D%C3%B2d%C3%B2).jpg) | Aderiqueza | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/moi-moi.jpg` | Moi Moi | [File:Moi-moi with stew.jpg](https://commons.wikimedia.org/wiki/File:Moi-moi_with_stew.jpg) | MOIBARDE | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/ewa-agoyin.jpg` | Ewa Agoyin & Agege Bread | [File:Ewa agoyin and bread.jpg](https://commons.wikimedia.org/wiki/File:Ewa_agoyin_and_bread.jpg) | Fatimah Bello | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/chapman.jpg` | Chapman | [File:Chapman drink.jpg](https://commons.wikimedia.org/wiki/File:Chapman_drink.jpg) | secretlondon123 | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| `restaurant/images/dishes/zobo.jpg` | Zobo | [File:Zobo (hibiscus drink or hibiscus tea).jpg](https://commons.wikimedia.org/wiki/File:Zobo_(hibiscus_drink_or_hibiscus_tea).jpg) | Bembety | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| `restaurant/images/dishes/kunu.jpg` | Kunu | [File:Kunu.jpg](https://commons.wikimedia.org/wiki/File:Kunu.jpg) | Agan56 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/palm-wine.jpg` | Palm Wine (0%) | [File:Palm wine in a local jar.jpg](https://commons.wikimedia.org/wiki/File:Palm_wine_in_a_local_jar.jpg) | Iwai-Dialax | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| `restaurant/images/dishes/chin-chin.jpg` | Chin Chin | [File:Bowl of fried Chin-Chin.jpg](https://commons.wikimedia.org/wiki/File:Bowl_of_fried_Chin-Chin.jpg) | Ceentia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| `restaurant/images/dishes/coconut-candy.jpg` | Coconut Candy | [File:Coconut Candy (52311610055).jpg](https://commons.wikimedia.org/wiki/File:Coconut_Candy_(52311610055).jpg) | Choo Yut Shing from Singapore, Singapore | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
 ## Screenshots
 

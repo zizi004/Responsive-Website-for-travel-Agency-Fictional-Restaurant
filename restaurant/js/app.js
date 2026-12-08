@@ -20,7 +20,6 @@
   let favourites = new Set(store.get("zis-kitchen_favs", []));
   let cart = store.get("zis-kitchen_cart", []); // [{key,name,option,price,qty,image,alt}]
 
-  const leafSVG = '<svg class="plate-deco" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c10 14 16 24 16 34a16 16 0 1 1-32 0c0-10 6-20 16-34z" fill="#7DBE8A"/><path d="M32 14v42" stroke="#2E7D32" stroke-width="3"/></svg>';
   const badgeClass = { "Spicy": "badge-spicy", "Vegetarian": "badge-veg", "Chef's special": "badge-chef", "Best seller": "badge-best", "New": "badge-new" };
   const badgeHTML = (b) => `<span class="badge ${badgeClass[b] || "bg-dark"}">${b === "Spicy" ? "Spicy 🌶️" : b}</span>`;
 
@@ -74,7 +73,6 @@
         <div class="card-badges">${i.badges.map(badgeHTML).join("")}</div>
         <div class="plate-wrap">
           <img class="plate" src="${i.image}" alt="${i.alt}" loading="lazy" onerror="this.classList.remove('plate');this.classList.add('img-fallback');this.removeAttribute('src')">
-          ${leafSVG}
         </div>
         <h3 class="dish-title">${i.name}</h3>
         <p class="dish-sub">${i.subtitle}</p>
@@ -82,8 +80,10 @@
         <p class="dish-desc">${i.description}</p>
         <div class="dish-foot">
           <span class="dish-price">${fmt(i.price)}</span>
-          <button type="button" class="heart-btn ${fav ? "active" : ""}" data-fav="${i.id}" aria-pressed="${fav}" aria-label="${fav ? "Remove" : "Save"} ${i.name} ${fav ? "from" : "to"} favourites" data-bs-toggle="tooltip" title="Save to favourites"><i class="bi ${fav ? "bi-heart-fill" : "bi-heart"}" aria-hidden="true"></i></button>
-          <button type="button" class="add-pill" data-add="${i.id}" aria-label="Add ${i.name} to cart">Add <span class="plus" aria-hidden="true">+</span></button>
+          <span class="dish-actions">
+            <button type="button" class="heart-btn ${fav ? "active" : ""}" data-fav="${i.id}" aria-pressed="${fav}" aria-label="${fav ? "Remove" : "Save"} ${i.name} ${fav ? "from" : "to"} favourites" data-bs-toggle="tooltip" title="Save to favourites"><i class="bi ${fav ? "bi-heart-fill" : "bi-heart"}" aria-hidden="true"></i></button>
+            <button type="button" class="add-pill" data-add="${i.id}" aria-label="Add ${i.name} to cart">Add <span class="plus" aria-hidden="true">+</span></button>
+          </span>
         </div>
       </article></div>`;
   }
