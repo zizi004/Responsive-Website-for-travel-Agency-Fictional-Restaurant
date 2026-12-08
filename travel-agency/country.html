@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawtrail Voyages — Country window</title>
+<meta name="description" content="Open a live window into a country: 3D diorama of attractions, live weather, local time, maps, phrases and tours.">
+<meta property="og:title" content="Pawtrail Voyages — Country window">
+<meta property="og:description" content="A little window into each country: 3D dioramas, live weather, maps and tours.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C0582E'/%3E%3Cellipse cx='32' cy='41' rx='13' ry='10' fill='%23FBF8F4'/%3E%3Ccircle cx='17' cy='27' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='27' cy='20' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='38' cy='20' r='5.5' fill='%23FBF8F4'/%3E%3Ccircle cx='48' cy='27' r='5.5' fill='%23FBF8F4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<header class="site-nav sticky-top" id="siteNav">
+  <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <div class="container">
+      <a class="d-flex align-items-center gap-2 text-decoration-none" href="index.html" aria-label="Pawtrail Voyages — home">
+        <span class="logo-mark" aria-hidden="true"><i class="bi bi-flower1"></i></span>
+        <span class="brand-name">Pawtrail<br><span class="small fw-bold" style="color:var(--terra);letter-spacing:.14em">VOYAGES</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 ms-auto">
+        <ul class="navbar-nav d-none d-lg-flex flex-row align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#destinations">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tours">Tours</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-terra d-none d-md-inline-flex" data-open-directory><i class="bi bi-globe2" aria-hidden="true"></i> Countries</button>
+        <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-label="Open main menu" aria-controls="mainMenu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="container py-4" id="countryContent">
+  <!-- Page header: greeting + save -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-1">
+    <div>
+      <h1 class="fw-bold mb-0"><span id="countryFlag" aria-hidden="true"></span> <span id="countryName">…</span></h1>
+      <p class="text-muted mb-0" id="countryTagline"></p>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+      <button type="button" class="save-btn" id="saveCountryBtn" data-save-country="" aria-pressed="false" aria-label="Save this destination" data-bs-toggle="tooltip" title="Save destination"><i class="bi bi-heart" aria-hidden="true"></i></button>
+      <button type="button" class="btn btn-terra" data-open-directory><i class="bi bi-globe2" aria-hidden="true"></i> All countries</button>
+    </div>
+  </div>
+  <p class="text-muted mb-4" id="countryIntro" style="max-width:780px"></p>
+
+  <!-- Row 1: greeting + pass | weather -->
+  <div class="row g-4 mb-4">
+    <section class="col-lg-6" id="passSection" aria-label="Country pass">
+      <h2 class="h4 fw-bold" data-greeting>Hello, Explorer 👋</h2>
+      <p class="text-muted">Ready for your next adventure? Tap the terracotta stub to issue your pass.</p>
+      <div class="pass-flip" id="passFlip">
+        <div class="position-relative" id="passInner">
+          <div class="pass-card pass-face" id="passFront">
+            <div class="pass-main">
+              <p class="eyebrow mb-1" id="passEyebrow">Safari Pass</p>
+              <h3 class="fw-bold mb-1" id="passName">Country</h3>
+              <p class="text-muted small mb-3" id="passTagline"></p>
+              <div class="d-flex flex-wrap gap-3" id="passPerks"></div>
+            </div>
+            <button type="button" class="pass-stub" id="passStub" aria-label="Issue your pass — flip the card">
+              <svg width="64" height="44" viewBox="0 0 64 44" aria-hidden="true"><circle cx="50" cy="12" r="7" fill="#F9DCC4"/><path d="M4 38 L22 18 L34 30 L44 20 L60 38 Z" fill="#8A3A1C" opacity=".65"/><path d="M30 38v-14M30 24l-6-6M30 24l7-5" stroke="#2D2D30" stroke-width="3" stroke-linecap="round"/></svg>
+              <span class="barcode" aria-hidden="true"><i style="width:3px"></i><i style="width:2px"></i><i style="width:5px"></i><i style="width:2px"></i><i style="width:3px"></i><i style="width:6px"></i><i style="width:2px"></i><i style="width:4px"></i></span>
+              <span class="small fw-bold">Issue pass</span>
+            </button>
+          </div>
+          <div class="pass-card pass-face pass-back" aria-hidden="true">
+            <p class="eyebrow mb-1" style="color:var(--sand)">Pass issued</p>
+            <p class="h5 fw-bold mb-1" id="passNumber">PAW-0000</p>
+            <p class="small mb-3" style="color:#d8cfc6">Show this pass with any of our guides in <span id="passBackCountry"></span>.</p>
+            <button type="button" class="btn btn-terra align-self-start" id="passAddItinerary"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Add to itinerary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-lg-6" id="weatherSection" aria-label="Live weather">
+      <div class="weather-card p-4 h-100">
+        <div class="d-flex align-items-start justify-content-between">
+          <div><p class="eyebrow mb-1" style="color:var(--sand)">Live weather · <span id="wxPlace">…</span></p>
+          <p class="display-5 fw-bold mb-0"><span id="wxNowIcon" aria-hidden="true"><i class="bi bi-cloud-sun"></i></span> <span id="wxNowTemp">--°</span></p>
+          <p class="mb-0" id="wxNowLabel">Loading…</p></div>
+          <span class="badge rounded-pill bg-light text-dark" id="wxUpdated">Open-Meteo</span>
+        </div>
+        <div id="wxSkeleton" class="mt-3"><div class="skeleton mb-2" style="height:64px"></div><div class="skeleton" style="height:64px"></div></div>
+        <div class="d-flex gap-2 mt-3 overflow-auto pb-1" id="wxHours" aria-label="Hourly forecast"></div>
+        <p class="small mb-0 mt-2" id="wxFallback" style="color:#d8cfc6" hidden>Live weather is unavailable right now — the country window still works offline with saved data.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Row 2: 3D diorama + attraction panel -->
+  <div class="row g-4 mb-4">
+    <section class="col-lg-8" id="dioramaSection" aria-label="Interactive 3D map of attractions">
+      <div class="diorama-scene clay p-2" id="dioramaScene" tabindex="0" role="application" aria-label="3D diorama. Drag to rotate, use arrow keys to rotate, tap a pin for details.">
+        <div class="diorama-slab" id="dioramaSlab">
+          <div class="dio-top"><img id="dioTopImg" alt="" onerror="this.style.opacity=.3"></div>
+          <div class="dio-side south" aria-hidden="true"></div><div class="dio-side east" aria-hidden="true"></div>
+          <div class="dio-sign" id="dioSign">Country</div>
+        </div>
+        <div class="dio-controls position-absolute top-0 end-0 m-3 d-flex flex-column gap-2">
+          <button type="button" class="btn btn-light shadow" id="dioReset" aria-label="Reset 3D view" data-bs-toggle="tooltip" title="Reset view"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-light shadow" id="dioZoomIn" aria-label="Zoom in" data-bs-toggle="tooltip" title="Zoom in"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-light shadow" id="dioZoomOut" aria-label="Zoom out" data-bs-toggle="tooltip" title="Zoom out"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-light shadow" id="dioTilt" aria-label="Enable device tilt" data-bs-toggle="tooltip" title="Device tilt"><i class="bi bi-phone" aria-hidden="true"></i></button>
+        </div>
+        <p class="position-absolute bottom-0 start-0 m-3 small fw-bold text-muted bg-white rounded-pill px-3 py-1 shadow-sm">Drag to spin · Arrow keys work too · Tap a pin</p>
+      </div>
+    </section>
+    <section class="col-lg-4" aria-label="Selected attraction">
+      <div class="clay p-4 h-100" id="attractionPanel" aria-live="polite">
+        <p class="eyebrow mb-2">Attraction spotlight</p>
+        <img id="panelImg" class="img-fluid rounded-4 mb-3 w-100" style="height:170px;object-fit:cover" src="" alt="" onerror="this.style.opacity=.3">
+        <h2 class="h5 fw-bold mb-1" id="panelName">Tap a pin on the 3D land</h2>
+        <p class="small fw-bold mb-2" style="color:var(--terra)"><i class="bi bi-clock me-1" aria-hidden="true"></i><span id="panelDuration">—</span></p>
+        <p class="text-muted small" id="panelDesc">Every pin on the diorama opens its story here — and highlights the same stop on the map and in Top Experiences.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-terra" id="panelSave"><i class="bi bi-bookmark" aria-hidden="true"></i> Save</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill fw-bold px-4" id="panelAdd" style="min-height:48px"><i class="bi bi-calendar-plus" aria-hidden="true"></i> Add to itinerary</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Row 3: facts/clock | map | experiences -->
+  <div class="row g-4 mb-4">
+    <section class="col-lg-4" id="factsSection" aria-label="Local time and quick facts">
+      <div class="clay p-4 h-100">
+        <p class="eyebrow mb-1">Local time &amp; facts</p>
+        <p class="display-6 fw-bold mb-0" id="localClock">--:--:--</p>
+        <p class="text-muted small" id="localDate"></p>
+        <dl class="row mb-3 small">
+          <dt class="col-5 text-muted">Capital</dt><dd class="col-7 fw-bold" id="factCapital">—</dd>
+          <dt class="col-5 text-muted">Currency</dt><dd class="col-7 fw-bold" id="factCurrency">—</dd>
+          <dt class="col-5 text-muted">Languages</dt><dd class="col-7 fw-bold" id="factLanguages">—</dd>
+          <dt class="col-5 text-muted">Population</dt><dd class="col-7 fw-bold" id="factPopulation">—</dd>
+        </dl>
+        <label class="form-label fw-bold small" for="fxUsd">Convert USD → <span id="fxCode">local</span> (approx.)</label>
+        <div class="input-group">
+          <span class="input-group-text bg-white">$</span>
+          <input type="number" class="form-control" id="fxUsd" value="100" min="0" aria-label="Amount in US dollars">
+        </div>
+        <p class="fw-bold mt-2 mb-0" id="fxResult" aria-live="polite">—</p>
+        <p class="small text-muted mb-0">Fixed guide rate in our data file — check a live converter before you spend.</p>
+      </div>
+    </section>
+
+    <section class="col-lg-4" id="mapSection" aria-label="Interactive map">
+      <div class="clay p-3 h-100">
+        <div class="d-flex align-items-center justify-content-between px-1 pb-2">
+          <h2 class="h6 fw-bold mb-0" id="mapTitle">Map</h2>
+          <button type="button" class="btn btn-dark rounded-pill fw-bold px-3" id="exploreMapBtn" style="min-height:44px">Explore Map <i class="bi bi-send-fill ms-1" aria-hidden="true"></i></button>
+        </div>
+        <div id="map" class="leaflet-map warm-filter" role="application" aria-label="Interactive map with attraction markers"></div>
+        <p class="small text-muted mt-2 mb-0">Dashed route joins the attractions in the order travellers love them. Tap a marker to spotlight it.</p>
+      </div>
+    </section>
+
+    <section class="col-lg-4" id="experiencesSection" aria-label="Top experiences">
+      <div class="clay p-3 h-100">
+        <div class="d-flex align-items-center justify-content-between px-1 pb-1">
+          <h2 class="h6 fw-bold mb-0">Top Experiences</h2>
+          <button type="button" class="btn btn-link fw-bold text-decoration-none p-2" id="viewAllExp" aria-expanded="false" style="color:var(--terra);min-height:44px">View all</button>
+        </div>
+        <div id="expList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Row 4: phrases | best time + facts -->
+  <div class="row g-4 mb-4">
+    <section class="col-lg-7" id="phrasesSection" aria-label="Local phrases">
+      <h2 class="h5 fw-bold mb-3">Say it like a local <span class="small text-muted fw-normal">(tap a card to flip)</span></h2>
+      <div class="row row-cols-1 row-cols-md-3 g-3" id="phraseGrid"></div>
+      <h2 class="h5 fw-bold mt-4 mb-2">Did you know?</h2>
+      <ul class="list-group" id="funFacts"></ul>
+    </section>
+    <section class="col-lg-5" id="bestTimeSection" aria-label="Best time to visit">
+      <div class="clay p-4 h-100">
+        <div class="d-flex justify-content-between align-items-start">
+          <div><h2 class="h5 fw-bold mb-1">Best Time to Visit</h2><p class="fw-bold mb-1" style="color:var(--terra)" id="bestLabel">—</p><p class="text-muted small" id="bestReason"></p></div>
+          <svg width="90" height="64" viewBox="0 0 90 64" aria-hidden="true"><circle cx="68" cy="14" r="8" fill="#E9A06A"/><path d="M4 54 L30 24 L48 42 L62 30 L86 54 Z" fill="var(--accent)" opacity=".8"/><path d="M30 24v14M30 38l-5-5M30 38l6-4" stroke="#2D2D30" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="month-bar mt-3" id="monthBar" aria-label="Ideal months highlighted"></div>
+        <p class="small text-muted mt-2 mb-0">Highlighted months are ideal. Green ≠ guaranteed sun — but it's a very good bet.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Row 5: related tours -->
+  <section id="relatedToursSection" class="mb-4" aria-label="Related tours">
+    <h2 class="h5 fw-bold mb-3">Tours in <span class="related-country-name">this country</span></h2>
+    <div class="accordion tour-acc" id="relatedTours"></div>
+  </section>
+
+  <nav class="d-flex justify-content-between gap-3 mb-5" aria-label="Previous and next country">
+    <a class="btn btn-outline-dark rounded-pill fw-bold px-4 py-2" id="prevCountry" href="countries.html" style="min-height:48px"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i> <span id="prevName">Previous</span></a>
+    <a class="btn btn-terra" id="nextCountry" href="countries.html"><span id="nextName">Next</span> <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i></a>
+  </nav>
+</main>
+
+<!-- 404 card (unknown slug) -->
+<section id="notFound" class="container py-5 d-none" role="alert">
+  <div class="clay p-5 text-center mx-auto" style="max-width:560px">
+    <span class="fs-1" aria-hidden="true">🧭</span>
+    <h1 class="h3 fw-bold mt-3">This window is fogged over</h1>
+    <p class="text-muted">We couldn't find that country. It may have moved, or the link lost a letter — head back to the directory and pick a window that opens.</p>
+    <a class="btn btn-terra" href="countries.html">Back to countries directory</a>
+  </div>
+</section>
+
+<footer class="py-4 text-white" style="background:var(--charcoal)" aria-label="Footer">
+  <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <p class="mb-0 fw-bold">Pawtrail Voyages</p>
+    <div class="d-flex gap-2">
+      <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Pawtrail on Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+      <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Pawtrail on Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+      <a class="social-btn" href="https://x.com" target="_blank" rel="noopener" aria-label="Pawtrail on X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
+      <a class="social-btn" href="https://youtube.com" target="_blank" rel="noopener" aria-label="Pawtrail on YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+      <a class="social-btn" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="Pawtrail on TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+    </div>
+    <p class="small mb-0" style="color:#a99a8d">© <span id="year">2026</span> Pawtrail Voyages</p>
+  </div>
+</footer>
+
+<nav class="bottom-bar d-flex d-lg-none align-items-center" aria-label="Mobile navigation">
+  <a href="index.html" data-tab="index.html"><i class="bi bi-compass fs-5" aria-hidden="true"></i>Explore</a>
+  <a href="my-trips.html#itinerary" data-tab="my-trips.html"><i class="bi bi-calendar3 fs-5" aria-hidden="true"></i>Itinerary</a>
+  <button type="button" class="bottom-centre" data-open-directory aria-label="Open countries directory"><i class="bi bi-globe2" aria-hidden="true"></i></button>
+  <a href="my-trips.html#bookings" data-tab="my-trips.html"><i class="bi bi-ticket-perforated fs-5" aria-hidden="true"></i>Bookings</a>
+  <a href="my-trips.html#profile" data-tab="my-trips.html"><i class="bi bi-person fs-5" aria-hidden="true"></i>Profile</a>
+</nav>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mainMenu" aria-labelledby="mainMenuLabel" style="max-width:340px;background:var(--cream)">
+  <div class="offcanvas-header"><span class="logo-mark" aria-hidden="true"><i class="bi bi-flower1"></i></span><h2 class="offcanvas-title fw-bold" id="mainMenuLabel" data-greeting>Hello, Explorer 👋</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button></div>
+  <div class="offcanvas-body d-flex flex-column gap-2">
+    <a class="menu-row" href="index.html"><span class="tile"><i class="bi bi-house-door-fill" aria-hidden="true"></i></span>Explore destinations</a>
+    <button type="button" class="menu-row" data-open-directory><span class="tile"><i class="bi bi-globe2" aria-hidden="true"></i></span>Countries<span class="count-pill">12</span></button>
+    <a class="menu-row" href="my-trips.html#itinerary"><span class="tile"><i class="bi bi-calendar3" aria-hidden="true"></i></span>My itinerary<span class="count-pill" data-count-itinerary>0 planned</span></a>
+    <a class="menu-row" href="my-trips.html#saved"><span class="tile"><i class="bi bi-heart-fill" aria-hidden="true"></i></span>Saved destinations<span class="count-pill" data-count-saved>0 saved</span></a>
+    <a class="menu-row" href="my-trips.html#bookings"><span class="tile"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i></span>My bookings<span class="count-pill" data-count-bookings>0 bookings</span></a>
+    <a class="menu-row" href="my-trips.html#profile"><span class="tile"><i class="bi bi-person-fill" aria-hidden="true"></i></span>My profile</a>
+    <div class="mt-auto"><button type="button" class="menu-row w-100 text-white" style="background:var(--charcoal);color:#fff" data-bs-toggle="modal" data-bs-target="#supportModal"><span class="tile" style="background:#3d3d42;color:#fff;border-color:#3d3d42"><i class="bi bi-headset" aria-hidden="true"></i></span>Support</button></div>
+  </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="directoryOffcanvas" aria-labelledby="directoryLabel" style="width:min(640px,100vw);background:var(--cream)">
+  <div class="offcanvas-header"><h2 class="offcanvas-title fw-bold" id="directoryLabel"><i class="bi bi-globe2 me-2" style="color:var(--terra)" aria-hidden="true"></i>Countries directory</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close countries directory"></button></div>
+  <div class="offcanvas-body" data-directory>
+    <div class="form-floating mb-3"><input class="form-control" data-dir-search placeholder="Search countries" aria-label="Search countries by name, capital or tagline"><label>Search by name, capital or tagline…</label></div>
+    <ul class="nav nav-pills flex-wrap gap-2 mb-3" data-dir-pills aria-label="Filter countries by continent"></ul>
+    <div class="row row-cols-1 row-cols-sm-2 g-3" data-dir-grid aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Full-screen map modal -->
+<div class="modal fade" id="mapModal" tabindex="-1" aria-labelledby="mapModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen"><div class="modal-content" style="background:var(--charcoal)">
+    <div class="modal-header border-0 text-white"><h2 class="modal-title fw-bold" id="mapModalTitle">Explore map</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close full-screen map"></button></div>
+    <div class="modal-body p-3 pt-0"><div id="mapModalSlot" style="height:calc(100vh - 140px)"></div></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="supportModal" tabindex="-1" aria-labelledby="supportTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:26px;background:var(--cream)">
+    <div class="modal-header border-0"><h2 class="modal-title fw-bold" id="supportTitle"><i class="bi bi-headset me-2" style="color:var(--terra)" aria-hidden="true"></i>Support &amp; FAQ</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close support"></button></div>
+    <div class="modal-body" id="supportContent"></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:26px;background:var(--cream)">
+    <div class="modal-header border-0 pb-0"><h2 class="modal-title fw-bold h4" id="bookingTitle">Book your tour</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close booking"></button></div>
+    <div class="modal-body">
+      <p class="fw-bold mb-0" id="bkTourTitle">Tour</p><p class="text-muted small" id="bkTourMeta"></p>
+      <form id="bookingForm" class="needs-validation" novalidate>
+        <div class="form-floating mb-3"><input class="form-control" id="bkName" placeholder="Full name" required autocomplete="name"><label for="bkName">Full name</label><div class="invalid-feedback">Please enter your name.</div></div>
+        <div class="form-floating mb-3"><input type="email" class="form-control" id="bkEmail" placeholder="name@example.com" required autocomplete="email"><label for="bkEmail">Email</label><div class="invalid-feedback">Please enter a valid email.</div></div>
+        <div class="form-floating mb-3"><input type="date" class="form-control" id="bkDate" required><label for="bkDate">Start date</label><div class="invalid-feedback">Please pick a start date.</div></div>
+        <div class="d-flex align-items-center justify-content-between mb-3"><span class="fw-bold" id="bkTravLabel">Travellers</span><span class="d-inline-flex align-items-center gap-2" role="group" aria-labelledby="bkTravLabel"><button type="button" class="qty-step" id="bkMinus" aria-label="One fewer traveller">−</button><span class="fw-bold fs-5" id="bkTravellers" aria-live="polite">2</span><button type="button" class="qty-step" id="bkPlus" aria-label="One more traveller">+</button></span></div>
+        <div class="d-flex align-items-center justify-content-between bg-white rounded-4 p-3 mb-3"><span class="text-muted">Total price</span><strong class="fs-4" id="bkTotal">$0</strong></div>
+        <button type="submit" class="btn btn-terra w-100 justify-content-center">Confirm booking</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 start-0 p-3" id="toastBox" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data/countries.js"></script>
+<script src="js/data/tours.js"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+<script src="js/country.js"></script>
+</body>
+</html>
