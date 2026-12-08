@@ -1,0 +1,145 @@
+/* ============================================================
+   Ìdáná Kitchen — style.css
+   Sections: tokens · base · navbar · hero · menu glass cards ·
+   filter chips · about · contact · footer · modal/cart · utilities
+   ============================================================ */
+
+/* ---------- Tokens (Bootstrap variable overrides) ---------- */
+:root{
+  --bs-primary:#7A1F2B; --bs-primary-rgb:122,31,43;
+  --bs-body-font-family:"Urbanist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bs-body-color:#2A1E1F; --bs-body-bg:#FAF4EC;
+  --bs-border-radius:1rem; --bs-border-radius-pill:999px;
+  --wine:#7A1F2B; --wine-dark:#5E1822; --rose:#9B5F66; --rose-light:#B07A7F;
+  --cream:#FAF4EC; --ink:#2A1E1F; --peach:#F4C9B8; --peach-soft:#F9DCC4; --blush:#EBC4C9;
+  --radius-card:36px; --shadow-card:0 24px 48px rgba(122,31,43,.18),0 4px 14px rgba(42,30,31,.08);
+  --font-head:"Playfair Display",Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--bs-body-font-family);background:var(--cream);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--wine);color:#fff}
+:focus-visible{outline:3px solid var(--wine);outline-offset:3px;border-radius:6px}
+h1,h2,h3,.font-head{font-family:var(--font-head)}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700;color:var(--wine)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ---------- Navbar ---------- */
+.site-nav{background:rgba(250,244,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s ease}
+.site-nav.scrolled{box-shadow:0 8px 30px rgba(42,30,31,.12)}
+.brand-word{font-family:var(--font-head);font-style:italic;font-weight:700;font-size:1.55rem;color:var(--wine);text-decoration:none;line-height:1}
+.brand-word:hover{color:var(--wine-dark)}
+.site-nav .nav-link{color:var(--ink);font-weight:600;padding:.6rem .9rem!important;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.site-nav .nav-link:hover{color:var(--wine)}
+.site-nav .nav-link.active{background:var(--wine);color:#fff}
+.btn-order{background:var(--wine);color:#fff;border-radius:999px;padding:.55rem 1.3rem;font-weight:700;border:0;min-height:44px}
+.btn-order:hover,.btn-order:focus{background:var(--wine-dark);color:#fff}
+.cart-nav-btn{width:48px;height:48px;border-radius:16px;background:#111;color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;position:relative}
+.cart-count{position:absolute;top:-7px;right:-7px;background:var(--wine);color:#fff;font-size:.68rem;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--cream)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:linear-gradient(160deg,rgba(155,95,102,.92),rgba(122,31,43,.78)),url("https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat}
+.hero .eyebrow{color:#F9DCC4}
+.hero-title{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;line-height:1.04;text-shadow:0 4px 30px rgba(42,30,31,.35)}
+.hero-title .line2{font-style:italic;color:#F3B8C6;display:block}
+.hero-copy{max-width:560px;margin:1.1rem auto 1.8rem;font-size:1.08rem;color:#FFF3E8}
+.btn-hero{background:#fff;color:var(--wine);border-radius:999px;padding:.85rem 2.2rem;font-weight:800;font-size:1.05rem;border:0;min-height:48px;box-shadow:0 14px 34px rgba(42,30,31,.3)}
+.btn-hero:hover,.btn-hero:focus{background:var(--peach-soft);color:var(--wine-dark)}
+.garnish{position:absolute;width:64px;height:64px;opacity:.85;animation:floaty 6s ease-in-out infinite;pointer-events:none}
+.garnish.g1{top:18%;left:8%}.garnish.g2{top:24%;right:9%;animation-delay:1.4s;width:52px;height:52px}
+.garnish.g3{bottom:16%;left:14%;animation-delay:2.6s;width:48px;height:48px}
+.garnish.g4{bottom:20%;right:13%;animation-delay:.7s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+.hero-scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:1.5rem;animation:floaty 2.4s ease-in-out infinite}
+
+/* ---------- Menu backdrop & filter chips ---------- */
+.menu-section{background:
+  radial-gradient(560px 380px at 12% 8%,rgba(244,201,184,.95),transparent 65%),
+  radial-gradient(640px 460px at 88% 22%,rgba(235,196,201,.9),transparent 65%),
+  radial-gradient(520px 420px at 50% 92%,rgba(249,220,196,.95),transparent 65%),
+  linear-gradient(180deg,#FAF4EC,#F7E8DA)}
+.filter-chips{gap:.65rem}
+.filter-chip{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:.35rem;font-weight:700;font-size:.8rem;color:var(--ink);min-width:64px;min-height:64px;padding:.2rem;border-radius:18px}
+.filter-chip .tile{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(10px);transition:all .25s ease;color:var(--ink)}
+.filter-chip:hover .tile{transform:translateY(-3px)}
+.filter-chip[aria-pressed="true"] .tile{background:#111;color:#fff;box-shadow:0 10px 22px rgba(17,17,17,.35)}
+.filter-chip[aria-pressed="true"]{color:var(--wine)}
+#menuGrid{transition:opacity .25s ease,transform .25s ease}
+#menuGrid.switching{opacity:0;transform:translateY(10px) scale(.985)}
+
+/* ---------- Glass menu cards (Image 1 left screen) ---------- */
+.dish-card{background:rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(255,255,255,.75);border-radius:36px;box-shadow:var(--shadow-card);height:100%;padding:1.6rem 1rem 1.1rem;text-align:center;
+  display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .35s ease,box-shadow .35s ease;position:relative}
+.dish-card:hover,.dish-card:focus-visible{transform:translateY(-8px);box-shadow:0 34px 64px rgba(122,31,43,.26),0 6px 18px rgba(42,30,31,.1)}
+.plate-wrap{position:relative;width:132px;height:132px;flex:0 0 auto}
+.plate-wrap img.plate{width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 18px 34px rgba(42,30,31,.38),inset 0 0 0 4px rgba(255,255,255,.5);background:linear-gradient(145deg,var(--peach),var(--blush);transition:transform .45s ease}
+.dish-card:hover .plate-wrap img.plate{transform:rotate(10deg) scale(1.04)}
+.plate-deco{position:absolute;right:-8px;bottom:2px;width:38px;height:38px;filter:drop-shadow(0 6px 10px rgba(42,30,31,.3))}
+.img-fallback{background:linear-gradient(145deg,var(--peach),var(--blush));border-radius:50%;width:132px;height:132px}
+.dish-title{font-weight:800;font-size:1.15rem;margin:.85rem 0 .1rem;line-height:1.2;font-family:var(--bs-body-font-family)}
+.dish-sub{font-size:.82rem;color:#5b4a4d;margin:0 0 .3rem}
+.dish-time{font-size:.78rem;font-weight:700;color:var(--wine);text-transform:uppercase;letter-spacing:.06em}
+.dish-desc{font-size:.85rem;color:#4a3a3d;margin:.45rem 0 .8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 auto}
+.dish-foot{display:flex;align-items:center;justify-content:space-between;width:100%;gap:.5rem;margin-top:auto}
+.dish-price{font-weight:800;font-size:1.02rem;text-align:left}
+.heart-btn{width:44px;height:44px;min-width:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(128,128,128,.18);color:#333;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;transition:all .25s ease}
+.heart-btn:hover{transform:scale(1.1)}
+.heart-btn.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+.add-pill{background:#111;color:#fff;border:0;border-radius:999px;padding:.4rem .5rem .4rem 1rem;font-weight:700;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center;gap:.55rem}
+.add-pill .plus{width:30px;height:30px;border-radius:50%;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800}
+.add-pill:hover{background:var(--wine)}
+.badge-spicy{background:#C0392B}.badge-veg{background:#2E7D32}.badge-chef{background:#7A1F2B}.badge-best{background:#111}.badge-new{background:#C0582E}
+.card-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;z-index:2}
+.card-badges .badge{font-size:.62rem;border-radius:999px;padding:.3em .7em}
+
+/* ---------- Specials strip ---------- */
+.special-card{background:#fff;border:0;border-radius:26px;overflow:hidden;box-shadow:0 16px 36px rgba(42,30,31,.1);height:100%;text-align:left;transition:transform .3s ease}
+.special-card:hover{transform:translateY(-5px)}
+.special-card img{height:170px;width:100%;object-fit:cover;background:linear-gradient(145deg,var(--peach),var(--blush))}
+
+/* ---------- About / Contact / Footer ---------- */
+.about-img{border-radius:220px 220px 28px 28px;box-shadow:var(--shadow-card);width:100%;height:100%;min-height:320px;object-fit:cover;background:linear-gradient(145deg,var(--peach),var(--blush))}
+.stat-float{position:absolute;right:-8px;bottom:22px;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:.8rem 1.1rem;box-shadow:var(--shadow-card);font-weight:800}
+.signature{font-family:var(--font-head);font-style:italic;font-size:1.5rem;color:var(--wine)}
+.form-control,.form-select{min-height:52px;border-radius:14px}
+.form-floating>label{color:#6b575b}
+.btn-submit{background:var(--wine);color:#fff;border-radius:999px;padding:.7rem 2rem;font-weight:800;border:0;min-height:48px}
+.btn-submit:hover,.btn-submit:focus{background:var(--wine-dark);color:#fff}
+.map-frame{border:0;border-radius:22px;width:100%;min-height:230px;background:linear-gradient(145deg,var(--peach-soft),var(--blush))}
+.social-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:all .25s ease}
+.social-btn:hover,.social-btn:focus{background:#fff;color:var(--wine);transform:translateY(-3px)}
+
+/* ---------- Dish modal (Image 1 right screen) ---------- */
+.dish-modal .modal-content{background:linear-gradient(170deg,rgba(249,220,196,.96),rgba(235,196,201,.94) 55%,rgba(244,201,184,.96));border:1px solid rgba(255,255,255,.8);border-radius:36px;box-shadow:0 40px 90px rgba(42,30,31,.35);overflow:visible}
+.modal-plate{width:min(320px,72vw);height:min(320px,72vw);border-radius:50%;object-fit:cover;margin:-70px auto 0;display:block;box-shadow:0 30px 60px rgba(42,30,31,.4);background:linear-gradient(145deg,var(--peach),var(--blush))}
+.qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(42,30,31,.25);background:rgba(255,255,255,.7);font-weight:800;font-size:1.1rem}
+.opt-pill input{position:absolute;opacity:0}
+.opt-pill span{display:inline-flex;align-items:center;min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid rgba(42,30,31,.3);background:rgba(255,255,255,.55);font-weight:700;cursor:pointer}
+.opt-pill input:checked+span{background:#111;color:#fff;border-color:#111}
+.opt-pill input:focus-visible+span{outline:3px solid var(--wine);outline-offset:2px}
+.btn-add-cart{background:#111;color:#fff;border:0;border-radius:999px;padding:.7rem 1rem .7rem 1.8rem;font-weight:800;min-height:52px;display:inline-flex;align-items:center;gap:1rem}
+.btn-add-cart .plus{width:36px;height:36px;border-radius:50%;background:#fff;color:#111;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem}
+.btn-add-cart:hover{background:var(--wine)}
+.round-icon-btn{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.55);display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem}
+
+/* ---------- Floating cart, cart offcanvas, toasts ---------- */
+.floating-cart{position:fixed;right:18px;bottom:18px;z-index:1045;width:62px;height:62px;border-radius:22px;background:#111;color:#fff;border:0;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(17,17,17,.4)}
+.floating-cart:hover{background:var(--wine)}
+.floating-cart .cart-count{top:-8px;right:-8px}
+.cart-thumb{width:56px;height:56px;border-radius:50%;object-fit:cover;background:linear-gradient(145deg,var(--peach),var(--blush))}
+.mini-qty{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width:575.98px){
+  .plate-wrap,.plate-wrap img.plate,.img-fallback{width:104px;height:104px}
+  .dish-card{border-radius:28px;padding:1.2rem .7rem .9rem}
+  .dish-title{font-size:1rem}.dish-price{font-size:.92rem}
+  .stat-float{right:8px}
+  .modal-plate{margin-top:-46px}
+}
+@media (min-width:992px){.dish-card{padding:1.9rem 1.2rem 1.2rem}}
